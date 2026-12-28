@@ -41,11 +41,15 @@ def calc_total(item):
 # TODO 5. print_receipt : 영수증을 출력한다
 def print_receipt(total):
     print(f"합계: {total}원")
-    if total >= 10000:
-        discount = total * 10 // 100
-        total -= discount
-        print(f"할인: -{discount}원")
+    print(f"할인: -{calc_discount(total )}원")
     print(f"결제 금액: {total}원")
+
+# 도전과제 할인 금액을 구하는 `calc_discount` 함수를 만들어 보세요.
+def calc_discount(total, per = 10):
+    if total >= 10000:
+            discount = total * per // 100
+            total -= discount
+    return total
 
 
 # ===== 키오스크 시작 =====
