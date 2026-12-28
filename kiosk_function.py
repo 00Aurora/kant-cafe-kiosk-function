@@ -15,11 +15,9 @@ cart = []
 # 아래 키오스크 코드를 보고 함수로 만들어 보세요. 매개변수와 return은 직접 정합니다.
 
 # TODO 1. print_menu : 메뉴판을 출력한다
-def print_menu():
-    print("=== 카페 키오스크 ===")
-    for menu in menus:
-        print(f"{menus['id']}. {menus['name'] - {menus['price']}}")
-    print("0. 결제하기")
+def print_menu(dict_menus):
+    for menu in dict_menus:
+        print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
 def find_menu():
@@ -40,16 +38,12 @@ def find_menu():
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
 
-
 # TODO 5. print_receipt : 영수증을 출력한다
 
 
 # ===== 키오스크 시작 =====
 print("=== 카페 키오스크 ===")
-
-for menu in menus:
-    print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
-
+print_menu(menus)
 print("0. 결제하기")
 
 while True:
