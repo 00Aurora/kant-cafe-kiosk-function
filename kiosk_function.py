@@ -36,6 +36,8 @@ def find_menu():
             print("없는 메뉴입니다. 다시 선택해주세요.")
             continue
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
+def add_to_cart():
+    cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
 
