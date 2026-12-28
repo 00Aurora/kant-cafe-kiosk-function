@@ -15,6 +15,11 @@ cart = []
 # 아래 키오스크 코드를 보고 함수로 만들어 보세요. 매개변수와 return은 직접 정합니다.
 
 # TODO 1. print_menu : 메뉴판을 출력한다
+def print_menu():
+    print("=== 카페 키오스크 ===")
+    for menu in menus:
+        print(f"{menus['id']}. {menus['name'] - {menus['price']}}")
+    print("0. 결제하기")
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
 
