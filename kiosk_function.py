@@ -57,7 +57,7 @@ while True:
     choice = int(input("메뉴 번호: "))
     if choice == 0:
         break
-
+    #todo 2번
     selected = find_menu(menus, choice)
 
     if selected is None:
@@ -68,7 +68,7 @@ while True:
     if count < 1:
         print("수량은 1개 이상이어야 합니다.")
         continue
-
+    #todo 3번
     add_to_cart(selected)
 
 if len(cart) == 0:
@@ -76,10 +76,12 @@ if len(cart) == 0:
 else:
     print("=== 영수증 ===")
     for item in cart:
+        #todo 4번
         print(f"{item['name']} x {item['count']} = {calc_total(item)}원")
 
     total = 0
     for item in cart:
+        #todo 4번
         total += calc_total(item)
-
+    #todo 5번
     print_receipt(total)
