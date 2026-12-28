@@ -20,19 +20,17 @@ def print_menu(dict_menus):
         print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
-def find_menu():
-    while True:
-        choice = int(input("메뉴 번호: "))
-        if choice == 0:
-            break
+def find_menu(dict_menus, choice):
         selected = None
-        for menu in menus:
+        for menu in dict_menus:
             if menu["id"] == choice:
                 selected = menu
+                return selected
 
-        if selected == None:
-            print("없는 메뉴입니다. 다시 선택해주세요.")
-            continue
+            if selected is None:
+                print("없는 메뉴입니다. 다시 선택해주세요.")
+                continue
+        
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
 
@@ -51,15 +49,9 @@ while True:
     if choice == 0:
         break
 
-    selected = None
-    for menu in menus:
-        if menu["id"] == choice:
-            selected = menu
-            break
+    find_menu(menus, choice)
 
-    if selected is None:
-        print("없는 메뉴입니다. 다시 선택해주세요.")
-        continue
+
 
     count = int(input("수량: "))
     if count < 1:
