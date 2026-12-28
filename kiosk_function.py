@@ -15,20 +15,18 @@ cart = []
 # 아래 키오스크 코드를 보고 함수로 만들어 보세요. 매개변수와 return은 직접 정합니다.
 
 # TODO 1. print_menu : 메뉴판을 출력한다
-def print_menu(dict_menus):
-    for menu in dict_menus:
+def print_menu(menus):
+    for menu in menus:
         print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
 
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
 def find_menu(dict_menus, choice):
-        selected = None
         for menu in dict_menus:
             if menu["id"] == choice:
-                selected = menu
-                return selected
+                return menu
         
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
-def add_to_cart(selected):
+def add_to_cart(selected, count):
     cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
@@ -43,7 +41,7 @@ def calc_total(cart):
 
     total = 0
     for item in cart:
-        total += amount
+        total += item["price"] * item["count"]
     return total
     
 # TODO 5. print_receipt : 영수증을 출력한다
@@ -83,6 +81,6 @@ while True:
         print("수량은 1개 이상이어야 합니다.")
         continue
     #todo 3번
-    add_to_cart(selected)
+    add_to_cart(selected, count)
 #todo 4번,5번
 print_receipt(calc_total(cart))
