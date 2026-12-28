@@ -49,6 +49,7 @@ def calc_total(cart):
 # TODO 5. print_receipt : 영수증을 출력한다
 def print_receipt(total):
     print(f"합계: {total}원")
+    #도전과제
     print(f"할인: -{calc_discount(total)}원")
     print(f"결제 금액: {total-calc_discount(total)}원")
 
@@ -60,9 +61,9 @@ def calc_discount(total, per = 10):
     else:
         return 0
 
-
 # ===== 키오스크 시작 =====
 print("=== 카페 키오스크 ===")
+# todo 1번
 print_menu(menus)
 print("0. 결제하기")
 
@@ -83,5 +84,5 @@ while True:
         continue
     #todo 3번
     add_to_cart(selected)
-
+#todo 4번,5번
 print_receipt(calc_total(cart))
