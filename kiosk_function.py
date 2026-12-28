@@ -26,30 +26,39 @@ def find_menu(dict_menus, choice):
             if menu["id"] == choice:
                 selected = menu
                 return selected
-
-
         
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 def add_to_cart(selected):
     cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
-def calc_total(item):
-    amount = item["price"] * item["count"]
-    return amount
+def calc_total(cart):
+    if len(cart) == 0:
+        print("주문 내역이 없습니다.")
+    else:
+        print("=== 영수증 ===")
+    for item in cart:
+        amount = item["price"] * item["count"]
+        print(f"{item['name']} x {item['count']} = {amount}원")
+
+    total = 0
+    for item in cart:
+        total += amount
+    return total
     
 # TODO 5. print_receipt : 영수증을 출력한다
 def print_receipt(total):
     print(f"합계: {total}원")
-    print(f"할인: -{calc_discount(total )}원")
-    print(f"결제 금액: {total}원")
+    print(f"할인: -{calc_discount(total)}원")
+    print(f"결제 금액: {total-calc_discount(total)}원")
 
 # 도전과제 할인 금액을 구하는 `calc_discount` 함수를 만들어 보세요.
 def calc_discount(total, per = 10):
     if total >= 10000:
             discount = total * per // 100
-            total -= discount
-    return total
+            return discount
+    else:
+        return 0
 
 
 # ===== 키오스크 시작 =====
@@ -75,17 +84,4 @@ while True:
     #todo 3번
     add_to_cart(selected)
 
-if len(cart) == 0:
-    print("주문 내역이 없습니다.")
-else:
-    print("=== 영수증 ===")
-    for item in cart:
-        #todo 4번
-        print(f"{item['name']} x {item['count']} = {calc_total(item)}원")
-
-    total = 0
-    for item in cart:
-        #todo 4번
-        total += calc_total(item)
-    #todo 5번
-    print_receipt(total)
+print_receipt(calc_total(cart))
