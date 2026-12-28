@@ -30,14 +30,16 @@ def find_menu():
         selected = None
         for menu in menus:
             if menu["id"] == choice:
-                selected = menu["id"]
+                selected = menu
 
         if selected == None:
             print("없는 메뉴입니다. 다시 선택해주세요.")
             continue
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
+
 # TODO 4. calc_total : 장바구니의 합계를 구한다
+
 
 # TODO 5. print_receipt : 영수증을 출력한다
 
